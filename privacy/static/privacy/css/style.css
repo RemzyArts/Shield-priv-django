@@ -90,6 +90,7 @@ body {
     font-size: 2rem;
     background: var(--accent-gradient);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 2px 8px rgba(99, 102, 241, 0.3));
 }
@@ -101,6 +102,7 @@ body {
     letter-spacing: -0.5px;
     background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
