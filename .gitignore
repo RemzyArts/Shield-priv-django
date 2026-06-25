@@ -1,0 +1,12 @@
+.venv/
+venv/
+*.pyc
+__pycache__/
+db.sqlite3
+.DS_Store
+.idea/
+.vscode/
+*.log
+django_project/__pycache__/
+privacy/__pycache__/
+privacy/migrations/__pycache__/

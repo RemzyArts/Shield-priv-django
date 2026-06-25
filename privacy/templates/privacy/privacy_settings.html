@@ -1,0 +1,262 @@
+{% extends 'privacy/base.html' %}
+{% load static %}
+
+{% block title %}Account Privacy Settings{% endblock %}
+
+{% block content %}
+<div class="app-container">
+    <!-- Header Area -->
+    <header class="settings-header">
+        <div class="header-logo">
+            <i class="fa-solid fa-shield-halved logo-icon"></i>
+            <h1>ShieldPriv</h1>
+        </div>
+        <div class="user-profile">
+            <span>Welcome, <strong>{{ request.user.username }}</strong></span>
+            <form action="{% url 'logout' %}" method="post" class="logout-form">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <!-- Success Messages -->
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+        <div class="message-alert {{ message.tags }}">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>{{ message }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Main Container -->
+    <main class="settings-main">
+        <div class="card-container">
+            <div class="settings-card">
+                <div class="card-header">
+                    <h2>Privacy Control Center</h2>
+                    <p class="card-subtitle">Manage how your information is displayed, shared, and retained.</p>
+                </div>
+
+                <form id="privacy-settings-form" method="post" action="{% url 'privacy_settings' %}">
+                    {% csrf_token %}
+
+                    <!-- Section 1: Profile & Identity -->
+                    <div class="settings-section">
+                        <h3 class="section-title"><i class="fa-solid fa-user-shield"></i> Profile & Identity</h3>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <label for="public_profile">Public Profile</label>
+                                <p>Allow search engines and other users to see your public profile.</p>
+                            </div>
+                            <div class="setting-control">
+                                <label class="switch">
+                                    <input type="checkbox" id="public_profile" name="public_profile" {% if settings.public_profile %}checked{% endif %}>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <label for="show_email">Show Email Address</label>
+                                <p>Display your email address to verified members of the organization.</p>
+                            </div>
+                            <div class="setting-control">
+                                <label class="switch">
+                                    <input type="checkbox" id="show_email" name="show_email" {% if settings.show_email %}checked{% endif %}>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <label for="show_org">Show Organization Details</label>
+                                <p>Show your current organization and department on public cards.</p>
+                            </div>
+                            <div class="setting-control">
+                                <label class="switch">
+                                    <input type="checkbox" id="show_org" name="show_org" {% if settings.show_org %}checked{% endif %}>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Activity & Presence -->
+                    <div class="settings-section">
+                        <h3 class="section-title"><i class="fa-solid fa-circle-nodes"></i> Activity & Presence</h3>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <label for="online_status">Online Status Indicator</label>
+                                <p>Let others know when you are actively using the application.</p>
+                            </div>
+                            <div class="setting-control">
+                                <label class="switch">
+                                    <input type="checkbox" id="online_status" name="online_status" {% if settings.online_status %}checked{% endif %}>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <label for="activity_feed">Show Activity Feed</label>
+                                <p>Publish your updates, likes, and actions to your connection feed.</p>
+                            </div>
+                            <div class="setting-control">
+                                <label class="switch">
+                                    <input type="checkbox" id="activity_feed" name="activity_feed" {% if settings.activity_feed %}checked{% endif %}>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <label for="read_receipts">Read Receipts</label>
+                                <p>Allow others to see when you have read their direct messages.</p>
+                            </div>
+                            <div class="setting-control">
+                                <label class="switch">
+                                    <input type="checkbox" id="read_receipts" name="read_receipts" {% if settings.read_receipts %}checked{% endif %}>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Data Security & Analytics -->
+                    <div class="settings-section">
+                        <h3 class="section-title"><i class="fa-solid fa-database"></i> Data Security & Analytics</h3>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <label for="analytics">Anonymous Usage Analytics</label>
+                                <p>Share anonymous diagnostic and usage data to help improve the application.</p>
+                            </div>
+                            <div class="setting-control">
+                                <label class="switch">
+                                    <input type="checkbox" id="analytics" name="analytics" {% if settings.analytics %}checked{% endif %}>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <label for="data_export">Allow External Data Export</label>
+                                <p>Enable third-party backup clients to download your account archives.</p>
+                            </div>
+                            <div class="setting-control">
+                                <label class="switch">
+                                    <input type="checkbox" id="data_export" name="data_export" {% if settings.data_export %}checked{% endif %}>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <label for="third_party_read">Third-Party Indexing</label>
+                                <p>Allow third-party applications to query your basic details via open API.</p>
+                            </div>
+                            <div class="setting-control">
+                                <label class="switch">
+                                    <input type="checkbox" id="third_party_read" name="third_party_read" {% if settings.third_party_read %}checked{% endif %}>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <label for="ghost_mode">Ghost Mode</label>
+                                <p>Completely hide profile cards and activity feeds from all global lookups.</p>
+                            </div>
+                            <div class="setting-control">
+                                <label class="switch">
+                                    <input type="checkbox" id="ghost_mode" name="ghost_mode" {% if settings.ghost_mode %}checked{% endif %}>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Access Restrictions & Rules -->
+                    <div class="settings-section">
+                        <h3 class="section-title"><i class="fa-solid fa-sliders"></i> Communication & Retention</h3>
+                        
+                        <div class="dropdown-row">
+                            <div class="dropdown-info">
+                                <label for="who_can_message">Who Can Message You</label>
+                                <p>Restrict who is allowed to start direct conversations with you.</p>
+                            </div>
+                            <div class="dropdown-control">
+                                <select id="who_can_message" name="who_can_message" class="custom-select">
+                                    <option value="everyone" {% if settings.who_can_message == 'everyone' %}selected{% endif %}>Everyone</option>
+                                    <option value="members" {% if settings.who_can_message == 'members' %}selected{% endif %}>Members Only</option>
+                                    <option value="nobody" {% if settings.who_can_message == 'nobody' %}selected{% endif %}>Nobody</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="dropdown-row">
+                            <div class="dropdown-info">
+                                <label for="data_retention">Data Retention Period</label>
+                                <p>Choose how long server logs and cached media will be stored.</p>
+                            </div>
+                            <div class="dropdown-control">
+                                <select id="data_retention" name="data_retention" class="custom-select">
+                                    <option value="30" {% if settings.data_retention == '30' %}selected{% endif %}>30 Days</option>
+                                    <option value="90" {% if settings.data_retention == '90' %}selected{% endif %}>90 Days</option>
+                                    <option value="180" {% if settings.data_retention == '180' %}selected{% endif %}>180 Days</option>
+                                    <option value="365" {% if settings.data_retention == '365' %}selected{% endif %}>365 Days</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="form-actions">
+                        <button type="button" id="js-reset-btn" class="btn btn-secondary">
+                            <i class="fa-solid fa-rotate-left"></i> Reset to Defaults
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-floppy-disk"></i> Save Settings
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Hidden form to handle background/POST reset natively -->
+                <form id="reset-defaults-form" method="post" action="{% url 'privacy_settings' %}" style="display: none;">
+                    {% csrf_token %}
+                    <input type="hidden" name="reset" value="true">
+                </form>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Unsaved Changes Warning Banner -->
+    <div id="unsaved-banner" class="unsaved-banner">
+        <div class="unsaved-content">
+            <i class="fa-solid fa-triangle-exclamation pulse-icon"></i>
+            <span>You have unsaved changes. Make sure to save them before leaving.</span>
+        </div>
+        <div class="unsaved-actions">
+            <button type="button" id="js-discard-btn" class="btn btn-text">Discard</button>
+            <button type="button" id="js-save-banner-btn" class="btn btn-accent">Save Changes</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'privacy/js/script.js' %}"></script>
+{% endblock %}

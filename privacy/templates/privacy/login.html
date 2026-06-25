@@ -1,0 +1,50 @@
+{% extends 'privacy/base.html' %}
+{% load static %}
+
+{% block title %}Login - ShieldPriv{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <i class="fa-solid fa-shield-halved logo-icon"></i>
+            <h1>ShieldPriv Login</h1>
+            <p>Please authenticate to access your privacy control panel.</p>
+        </div>
+
+        <form method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+            {% if form.errors %}
+            <div class="error-container">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span>Invalid username or password. Please try again.</span>
+            </div>
+            {% endif %}
+
+            <div class="input-group">
+                <label for="username">Username</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-user input-icon"></i>
+                    <input type="text" name="username" id="username" placeholder="Enter username" required autofocus>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <input type="password" name="password" id="password" placeholder="Enter password" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+                <i class="fa-solid fa-arrow-right-to-bracket"></i> Login
+            </button>
+        </form>
+        
+        <div class="login-footer">
+            <p>For school demo, you can register a superuser or use test credentials.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
