@@ -1,0 +1,61 @@
+{% extends 'privacy/base.html' %}
+{% load static %}
+
+{% block title %}Register - ShieldPriv{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <i class="fa-solid fa-shield-halved logo-icon"></i>
+            <h1>Create Account</h1>
+            <p>Register a new user to apply default privacy settings automatically.</p>
+        </div>
+
+        <form method="post" action="{% url 'register' %}">
+            {% csrf_token %}
+            {% if form.errors %}
+            <div class="error-container">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <div>
+                    {% for field, errors in form.errors.items %}
+                        {% for error in errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            {% for field in form %}
+            <div class="input-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                <div class="input-wrapper">
+                    {% if "pass" in field.name %}
+                        <i class="fa-solid fa-lock input-icon"></i>
+                    {% else %}
+                        <i class="fa-solid fa-user input-icon"></i>
+                    {% endif %}
+                    <input type="{{ field.field.widget.input_type|default:'text' }}" 
+                           name="{{ field.html_name }}" 
+                           id="{{ field.id_for_label }}" 
+                           placeholder="Enter {{ field.label|lower }}" 
+                           required>
+                </div>
+                {% if field.help_text %}
+                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">{{ field.help_text }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary btn-block">
+                <i class="fa-solid fa-user-plus"></i> Register
+            </button>
+        </form>
+        
+        <div class="login-footer">
+            <p>Already have an account? <a href="{% url 'login' %}" style="color: var(--accent-indigo); text-decoration: none; font-weight: 500;">Login here</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -2,7 +2,24 @@ from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.http import HttpResponseBadRequest
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth import login
 from .models import PrivacySettings
+
+def register_view(request):
+    if request.user.is_authenticated:
+        return redirect('privacy_settings')
+        
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            messages.success(request, "Account created successfully! Default privacy settings have been applied.")
+            return redirect('privacy_settings')
+    else:
+        form = UserCreationForm()
+    return render(request, 'privacy/register.html', {'form': form})
 
 @login_required
 def privacy_settings_view(request):

@@ -125,3 +125,30 @@ class PrivacySettingsTests(TestCase):
         self.assertFalse(settings.ghost_mode)
         self.assertEqual(settings.who_can_message, 'members')
         self.assertEqual(settings.data_retention, '90')
+
+    def test_user_registration_creates_privacy_settings(self):
+        """
+        Verify that registering a new user via the registration view
+        successfully creates a new user, logs them in, and automatically
+        generates default privacy settings.
+        """
+        self.assertFalse(User.objects.filter(username="newregistereduser").exists())
+        
+        post_data = {
+            'username': 'newregistereduser',
+            'password1': 'newsecurepassword123',
+            'password2': 'newsecurepassword123',
+        }
+        response = self.client.post(reverse('register'), post_data)
+        self.assertEqual(response.status_code, 302)
+        
+        # Verify user is created
+        self.assertTrue(User.objects.filter(username="newregistereduser").exists())
+        new_user = User.objects.get(username="newregistereduser")
+        
+        # Verify default privacy settings were created via signal
+        settings = new_user.privacy_settings
+        self.assertIsNotNone(settings)
+        self.assertTrue(settings.public_profile)
+        self.assertEqual(settings.who_can_message, 'members')
+
